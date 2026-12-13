@@ -44,8 +44,8 @@
         <p class="seq-line seq-1">散らばっていた記憶の輪郭が、ひとつに重なる――</p>
         <p class="seq-line seq-2">閉ざされていた扉が、静かに開かれました。</p>
         <p class="seq-line seq-3">―「記憶の間」への案内が解放されました ―</p>
-        <button type="button" class="seq-close-btn" id="seqCloseBtn">目を覚ます</button>
       </div>
+      <button type="button" class="seq-close-btn" id="seqCloseBtn">目を覚ます</button>
     `;
     document.body.appendChild(overlay);
 
@@ -58,10 +58,8 @@
       setTimeout(() => overlay.remove(), 700);
     };
 
+    // 右下のボタンを押した時のみ閉じる（背景クリックでは閉じない）
     document.getElementById("seqCloseBtn")?.addEventListener("click", closeSequence);
-    overlay.addEventListener("click", (e) => {
-      if (e.target === overlay) closeSequence();
-    });
   }
 
   window.collectMemoryFragment = function (roomKey) {
