@@ -1,80 +1,161 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<title>ご予約完了</title>
-<style>
-body {
-    font-family: "Hiragino Mincho ProN", serif;
-    background-color: #111;
-    color: #ddd;
-    text-align: center;
-    padding: 80px;
-}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ご予約完了 | 記憶の間</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
 
-.container {
-    background: #1a1a1a;
-    padding: 40px;
-    border-radius: 12px;
-    max-width: 600px;
-    margin: auto;
-    box-shadow: 0 0 30px rgba(0,0,0,0.8);
-}
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+      background: radial-gradient(circle at top, #1b1412 0%, #0b0807 75%);
+      color: #e6dfd5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 20px;
+      line-height: 2;
+    }
 
-h1 {
-    color: #b33;
-    letter-spacing: 3px;
-}
+    .container {
+      width: 100%;
+      max-width: 680px;
+      background: rgba(20, 15, 13, 0.88);
+      border: 1px solid #3c2e26;
+      border-radius: 12px;
+      padding: 48px 36px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+    }
 
-p {
-    font-size: 18px;
-    line-height: 2;
-}
+    .sub-label {
+      font-size: 1rem;
+      letter-spacing: 0.22em;
+      color: #b59467;
+      margin-bottom: 12px;
+      opacity: 0;
+      animation: fadeInUp 0.9s ease 0.2s forwards;
+    }
 
-.glitch {
-    animation: flicker 1.5s infinite alternate;
-}
+    h1 {
+      margin: 0 0 28px;
+      font-size: clamp(1.7rem, 3.8vw, 2.3rem);
+      font-weight: normal;
+      letter-spacing: 0.14em;
+      color: #f3eadc;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(201, 166, 107, 0.3);
+      opacity: 0;
+      animation: fadeInUp 0.9s ease 0.5s forwards;
+    }
 
-@keyframes flicker {
-    0% { opacity: 1; }
-    100% { opacity: 0.6; }
-}
+    .message-line {
+      margin: 0 0 20px;
+      font-size: clamp(1.12rem, 2.2vw, 1.3rem);
+      letter-spacing: 0.08em;
+      color: #dcd3c7;
+      opacity: 0;
+    }
 
-a {
-    display: inline-block;
-    margin-top: 30px;
-    padding: 10px 20px;
-    background-color: #333;
-    color: #ddd;
-    text-decoration: none;
-    border-radius: 6px;
-}
+    .line-1 {
+      animation: fadeInUp 1s ease 1.1s forwards;
+    }
 
-a:hover {
-    background-color: #555;
-}
-</style>
+    .line-2 {
+      animation: fadeInUp 1s ease 2.1s forwards;
+      color: #e8cfa6;
+    }
+
+    .line-3 {
+      margin-top: 28px;
+      margin-bottom: 0;
+      font-size: clamp(1.2rem, 2.4vw, 1.4rem);
+      color: #f4ece1;
+      animation: fadeInUp 1s ease 3.1s forwards;
+    }
+
+    .glitch {
+      animation: fadeInUp 1s ease 2.1s forwards, flicker 2.8s infinite alternate 3.1s;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes flicker {
+      0%, 92%, 100% {
+        opacity: 1;
+      }
+      95% {
+        opacity: 0.55;
+      }
+      97% {
+        opacity: 0.9;
+      }
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 38px;
+      padding: 13px 32px;
+      background: #241b17;
+      color: #e6dfd5;
+      border: 1px solid #6b5240;
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 1.1rem;
+      letter-spacing: 0.1em;
+      transition: background-color 0.3s, border-color 0.3s, color 0.3s;
+      opacity: 0;
+      animation: fadeInUp 0.9s ease 3.8s forwards;
+    }
+
+    .back-link:hover {
+      background: #5e2c26;
+      border-color: #b58963;
+      color: #fff;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 36px 22px;
+      }
+      .back-link {
+        width: 100%;
+      }
+    }
+  </style>
 </head>
-
 <body>
-
-<div class="container">
+  <div class="container">
+    <div class="sub-label">― 記憶の間 ―</div>
     <h1 class="glitch">ご予約は受理されました</h1>
 
-    <p>
-        確かに、あなたのご予約を記録しました。
+    <p class="message-line line-1">
+      確かに、あなたのご予約を記録しました。
     </p>
 
-    <p class="glitch">
-        お部屋は、すでにご用意されています。
+    <p class="message-line line-2 glitch">
+      お部屋は、すでにご用意されています。
     </p>
 
-    <p>
-        ……お帰りを、お待ちしております。
+    <p class="message-line line-3">
+      ……お帰りを、お待ちしております。
     </p>
 
-    <a href="index.html">戻る</a>
-</div>
-
+    <a href="index.html" class="back-link">静寂の宿 さくら庵へ戻る</a>
+  </div>
 </body>
 </html>
