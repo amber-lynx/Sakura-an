@@ -451,6 +451,22 @@ h2 {
   margin: 0 auto;
 }
 
+.footer-reset-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: #a9a296;
+  font-family: inherit;
+  font-size: 0.74rem;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.25s ease;
+}
+
+.footer-reset-btn:hover {
+  color: #ffffff;
+}
 /* 上部：横罫線付きメニュー */
 .footer-main-list {
   list-style: none;
