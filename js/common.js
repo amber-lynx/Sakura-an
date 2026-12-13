@@ -60,7 +60,7 @@
         window.dispatchEvent(new Event("kiokuSequenceFinished"));
       }, 700);
     };
-    
+
     // 右下のボタンを押した時のみ閉じる（背景クリックでは閉じない）
     document.getElementById("seqCloseBtn")?.addEventListener("click", closeSequence);
   }
@@ -85,6 +85,35 @@
         window.refreshReservationRooms();
       }
       playUnlockSequence();
+    }
+  };
+
+  window.resetMemoryPuzzle = function (options = {}) {
+    const { reload = true } = options;
+    try {
+      localStorage.removeItem("sakura_fragments");
+      localStorage.removeItem("sakura_kioku_unlocked");
+      sessionStorage.removeItem("kioku_gate_passed");
+    } catch (e) {
+      // ストレージ制限時も処理は継続
+    }
+
+    document.querySelectorAll(".clue-word.collected").forEach((el) => {
+      el.classList.remove("collected", "pulse");
+    });
+
+    const hiddenGateArea = document.getElementById("hiddenGateArea");
+    if (hiddenGateArea) {
+      hiddenGateArea.style.display = "none";
+    }
+
+    renderMenu();
+    if (typeof window.refreshReservationRooms === "function") {
+      window.refreshReservationRooms();
+    }
+
+    if (reload) {
+      window.location.reload();
     }
   };
 
@@ -181,7 +210,8 @@
     ROOMS,
     SPECIAL_ROOM,
     isSpecialRoomUnlocked,
-    getCollectedFragments
+    getCollectedFragments,
+    resetMemoryPuzzle: window.resetMemoryPuzzle
   };
 
   document.addEventListener("DOMContentLoaded", () => {
