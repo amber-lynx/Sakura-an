@@ -22,7 +22,31 @@
         <li><a href="index.html#access">アクセス</a></li>
       </ul>
     </nav>
+
+    <!-- ハンバーガーボタン -->
+    <div class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
   </header>
+
+  <!-- ハンバーガーメニュー（スライドメニュー本体） -->
+  <nav class="nav-menu" id="navMenu">
+    <ul>
+      <li><a href="index.html">トップページ</a></li>
+      <li><a href="index.html#rooms">客室一覧</a></li>
+      <li class="menu-category">― 各部屋のご案内 ―</li>
+      <li><a href="rooms/spring.html">春の間</a></li>
+      <li><a href="rooms/moon.html">月影の間</a></li>
+      <li><a href="rooms/midori.html">翠の間</a></li>
+      <li><a href="rooms/yoiyami.html">宵闇の間</a></li>
+      <li><a href="rooms/kioku.html">記憶の間</a></li>
+      <li><a href="rooms/sakura.html">桜灯の間</a></li>
+      <li><a href="reservation.html" class="menu-reserve-btn">ご宿泊予約</a></li>
+    </ul>
+  </nav>
+  <div class="menu-overlay" id="menuOverlay"></div>
 
   <!-- ページヘッダー -->
   <section class="page-header">
@@ -33,29 +57,29 @@
   <!-- ヒーロー画像 -->
   <div class="hero" style="background-image:url('images/hero.jpg');"></div>
   
-   <section class="section about">
-  <h2>さくら庵について</h2>
-  <p class="lead">
-    山あいの静かな里に佇む「静寂の宿 さくら庵」。
-    四季折々の自然に包まれながら、
-    ただ静かに流れる時間を味わう場所です。
-  </p>
+  <section class="section about">
+    <h2>さくら庵について</h2>
+    <p class="lead">
+      山あいの静かな里に佇む「静寂の宿 さくら庵」。
+      四季折々の自然に包まれながら、
+      ただ静かに流れる時間を味わう場所です。
+    </p>
 
-  <p>
-    春は桜、夏は深緑、秋は紅葉、冬は雪景色。
-    それぞれの季節が織りなす景色とともに、
-    心ほどけるひとときをお過ごしいただけます。
-  </p>
+    <p>
+      春は桜、夏は深緑、秋は紅葉、冬は雪景色。
+      それぞれの季節が織りなす景色とともに、
+      心ほどけるひとときをお過ごしいただけます。
+    </p>
 
-  <p>
-    客室はすべて和の趣を大切にした設え。
-    木の香りと畳のぬくもりが、
-    日常の喧騒をそっと忘れさせてくれます。
-  </p>
-</section>
+    <p>
+      客室はすべて和の趣を大切にした設え。
+      木の香りと畳のぬくもりが、
+      日常の喧騒をそっと忘れさせてくれます。
+    </p>
+  </section>
   
   <!-- 客室一覧 -->
-  <section class="section">
+  <section class="section" id="rooms">
     <h2>客室一覧</h2>
 
     <div class="rooms">
@@ -121,22 +145,16 @@
     © 2026 静寂の宿 さくら庵
   </footer>
 
-  <!-- スクロールアニメーション -->
- <script>
-const cards = document.querySelectorAll(".card");
+  <!-- スクロールアニメーション & ハンバーガーメニュー開閉 -->
+  <script>
+    const cards = document.querySelectorAll(".card");
 
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if(entry.isIntersecting){
-      entry.target.classList.add("show");
-    }
-  });
-},{ threshold: 0.2 });
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add("show");
+        }
+      });
+    },{ threshold: 0.2 });
 
-cards.forEach(card => {
-  observer.observe(card);
-});
-</script>
-
-</body>
-</html>
+    cards.forEach(card => {
