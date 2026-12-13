@@ -88,28 +88,29 @@
   <script>
     const BASE_ROOMS = ["春の間", "月影の間", "翠の間", "宵闇の間", "桜灯の間"];
 
-    function refreshReservationRooms() {
-      const selectEl = document.getElementById("room");
-      if (!selectEl) return;
+function refreshReservationRooms() {
+  const selectEl = document.getElementById("room");
+  if (!selectEl) return;
 
-      const unlocked = window.SAKURA_CONFIG && window.SAKURA_CONFIG.isSpecialRoomUnlocked();
-      const options = unlocked ? [...BASE_ROOMS, "記憶の間"] : BASE_ROOMS;
+  const params = new URLSearchParams(window.location.search);
+  const rawRoom = params.get("room");
+  const requestedRoom = rawRoom ? decodeURIComponent(rawRoom) : "";
 
-      const params = new URLSearchParams(window.location.search);
-      const rawRoom = params.get("room");
-      const requestedRoom = rawRoom ? decodeURIComponent(rawRoom) : "";
+  const unlocked = window.SAKURA_CONFIG && window.SAKURA_CONFIG.isSpecialRoomUnlocked();
+  const includeSpecial = unlocked || requestedRoom === "記憶の間";
+  const options = includeSpecial ? [...BASE_ROOMS, "記憶の間"] : BASE_ROOMS;
 
-      selectEl.innerHTML = "";
-      options.forEach((roomName) => {
-        const opt = document.createElement("option");
-        opt.value = roomName;
-        opt.textContent = roomName;
-        if (requestedRoom && requestedRoom === roomName) {
-          opt.selected = true;
-        }
-        selectEl.appendChild(opt);
-      });
+  selectEl.innerHTML = "";
+  options.forEach((roomName) => {
+    const opt = document.createElement("option");
+    opt.value = roomName;
+    opt.textContent = roomName;
+    if (requestedRoom && requestedRoom === roomName) {
+      opt.selected = true;
     }
+    selectEl.appendChild(opt);
+  });
+}
 
     window.refreshReservationRooms = refreshReservationRooms;
     document.addEventListener("DOMContentLoaded", refreshReservationRooms);
