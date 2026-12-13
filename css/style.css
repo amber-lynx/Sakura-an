@@ -436,14 +436,135 @@ h2 {
 }
 
 /* =========================
-   Footer
+   Footer（リスト＆サブバー構成）
 ========================= */
-footer {
-  background: #222;
-  color: white;
-  text-align: center;
-  padding: 20px;
-  margin-top: 60px;
+.sakura-footer {
+  background: #262523;
+  color: #f3efe8;
+  padding: 56px 32px 36px;
+  margin-top: 72px;
+  font-family: "Hiragino Mincho ProN", serif;
+}
+
+.sakura-footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* 上部：横罫線付きメニュー */
+.footer-main-list {
+  list-style: none;
+  margin: 0 0 48px;
+  padding: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.footer-main-list li {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.footer-main-list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 4px;
+  color: #f3efe8;
+  text-decoration: none;
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  transition: color 0.25s ease, opacity 0.25s ease;
+}
+
+.footer-main-list a:hover {
+  color: #e6c697;
+}
+
+.footer-arrow {
+  font-size: 1rem;
+  transition: transform 0.25s ease;
+}
+
+.footer-main-list a:hover .footer-arrow {
+  transform: translateX(4px);
+}
+
+/* 下段：お問い合わせ・プライバシーポリシー・SNS・宿名 */
+.footer-sub-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.footer-sub-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  font-size: 0.78rem;
+  color: #d6d0c4;
+}
+
+.footer-sub-left a {
+  color: #d6d0c4;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.footer-sub-left a:hover {
+  color: #ffffff;
+}
+
+.footer-sns-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.footer-copyright {
+  color: #a9a296;
+  font-size: 0.74rem;
+}
+
+.footer-brand-name {
+  font-size: 1.05rem;
+  letter-spacing: 0.16em;
+  color: #ffffff;
+  font-weight: normal;
+  margin-left: auto;
+}
+
+@media (max-width: 768px) {
+  .sakura-footer {
+    padding: 40px 18px 28px;
+    margin-top: 48px;
+  }
+
+  .footer-main-list {
+    margin-bottom: 32px;
+  }
+
+  .footer-main-list a {
+    padding: 14px 2px;
+    font-size: 0.92rem;
+  }
+
+  .footer-sub-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .footer-sub-left {
+    gap: 12px 18px;
+    font-size: 0.8rem;
+  }
+
+  .footer-brand-name {
+    margin-left: 0;
+    font-size: 0.98rem;
+  }
 }
 
 /* =========================
