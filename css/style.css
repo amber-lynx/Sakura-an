@@ -639,3 +639,23 @@ footer {
     font-size: 1.1rem;
   }
 }
+/* 謎解き用の隠しクリックワード（さりげない違和感） */
+.clue-word {
+  cursor: pointer;
+  border-bottom: 1px dotted rgba(107, 79, 63, 0.35);
+  transition: color 0.25s, border-color 0.25s, background-color 0.25s;
+  padding: 0 2px;
+  border-radius: 2px;
+}
+
+.clue-word:hover {
+  color: #6b4f3f;
+  border-bottom-color: #6b4f3f;
+  background-color: rgba(107, 79, 63, 0.08);
+}
+
+.clue-word.collected {
+  color: #6b4f3f;
+  border-bottom-style: solid;
+  border-bottom-color: #8a6a55;
+}
