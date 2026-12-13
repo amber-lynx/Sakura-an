@@ -95,16 +95,6 @@
         </div>
       </div>
 
-      <!-- 解放前は少し控えめ、またはギミック用カード -->
-      <div class="card" id="kiokuCard" style="display:none;">
-        <img src="images/kioku.jpg" alt="記憶の間">
-        <div class="card-content">
-          <h3>記憶の間</h3>
-          <p>露天風呂付き特別室</p>
-          <a href="rooms/kioku.html" class="btn">詳細を見る</a>
-        </div>
-      </div>
-
     </div>
   </section>
 
@@ -120,14 +110,14 @@
       <p class="access-echo" id="accessEcho"></p>
     </div>
   </section>
-  
-<!-- 隠し入口 -->
+
+  <!-- 隠し入口 -->
   <div class="hidden-gate-area">
     <a href="rooms/kioku.html" id="hiddenKiokuGate" class="hidden-gate-btn" aria-label="……">
       ……奥へ進む
     </a>
   </div>
-  
+
   <footer>
     © 2026 静寂の宿 さくら庵
   </footer>
@@ -145,12 +135,6 @@
 
     cards.forEach(card => observer.observe(card));
 
-    // 「記憶の間」が解放されていれば一覧にも表示
-    if (window.SAKURA_CONFIG && window.SAKURA_CONFIG.isSpecialRoomUnlocked()) {
-      const kiokuCard = document.getElementById("kiokuCard");
-      if (kiokuCard) kiokuCard.style.display = "";
-    }
-
     // アクセス案内の裏メッセージ演出
     const accessNote = document.getElementById("accessSecretNote");
     const accessEcho = document.getElementById("accessEcho");
@@ -161,6 +145,7 @@
         accessEcho.classList.add("show");
       });
     }
+
     // 隠しボタン経由のフラグを残して記憶の間へ案内
     const hiddenGate = document.getElementById("hiddenKiokuGate");
     if (hiddenGate) {
@@ -173,7 +158,6 @@
       });
     }
   </script>
-  
 
 </body>
 </html>
