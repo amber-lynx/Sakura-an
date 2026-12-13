@@ -78,7 +78,7 @@
       </div>
 
       <div class="card">
-        <img src="rooms/yoiyami.jpg" alt="宵闇の間">
+        <img src="images/yoiyami.jpg" alt="宵闇の間">
         <div class="card-content">
           <h3>宵闇の間</h3>
           <p>落ち着きある大人の空間</p>
@@ -164,4 +164,40 @@
           <div class="footer-sns-links" aria-label="SNSリンク">
             <a href="https://x.com/" target="_blank" rel="noopener noreferrer">X</a>
             <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
-            <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube
+            <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube</a>
+          </div>
+
+          <span class="footer-copyright">© 2026 静寂の宿 さくら庵</span>
+          <button type="button" class="footer-reset-btn" id="resetPuzzleBtn">記憶をリセット</button>
+        </div>
+
+        <div class="footer-brand-name">静寂の宿 さくら庵</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/common.js?v=3"></script>
+  <script>
+    const cards = document.querySelectorAll(".card");
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("show");
+        }
+      });
+    }, { threshold: 0.2 });
+
+    cards.forEach(card => observer.observe(card));
+
+    // アクセス案内の裏メッセージ演出
+    const accessNote = document.getElementById("accessSecretNote");
+    const accessEcho = document.getElementById("accessEcho");
+    if (accessNote && accessEcho) {
+      accessNote.addEventListener("click", () => {
+        accessNote.classList.add("revealed");
+        accessEcho.textContent = "……辿り着くかどうかは、あなたの記憶次第です。";
+        accessEcho.classList.add("show");
+      });
+    }
+
+    //
