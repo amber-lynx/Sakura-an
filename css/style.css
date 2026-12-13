@@ -860,3 +860,32 @@ body.kioku-theme footer {
     font-size: 1.02rem !important;
   }
 }
+
+/* =========================
+   Hidden Gate（記憶の間への隠しボタン）
+========================= */
+.hidden-gate-area {
+  text-align: center;
+  padding: 10px 16px 28px;
+}
+
+.hidden-gate-btn {
+  display: inline-block;
+  padding: 6px 16px;
+  font-size: 0.85rem;
+  letter-spacing: 0.18em;
+  color: rgba(244, 241, 234, 0.02);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: color 0.45s ease, border-color 0.45s ease, background-color 0.45s ease;
+}
+
+.hidden-gate-btn:hover,
+.hidden-gate-btn:focus {
+  color: rgba(107, 79, 63, 0.75);
+  border-color: rgba(107, 79, 63, 0.35);
+  background: rgba(107, 79, 63, 0.05);
+  outline: none;
+}
