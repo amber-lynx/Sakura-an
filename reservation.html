@@ -3,49 +3,154 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>旅館 予約ページ | 静寂の宿 さくら庵</title>
+  <title>ご宿泊予約 | 静寂の宿 さくら庵</title>
   <link rel="stylesheet" href="css/style.css?v=4">
   <style>
     .container {
-      max-width: 700px;
-      margin: 40px auto;
-      background: white;
-      padding: 40px;
+      max-width: 720px;
+      margin: 52px auto;
+      background: #ffffff;
+      border: 1px solid #dfd7c8;
+      padding: 44px 48px;
       border-radius: 12px;
-      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.06);
     }
 
     .container h2 {
       margin-top: 0;
+      margin-bottom: 14px;
+      font-size: 1.75rem;
+      font-weight: normal;
+      letter-spacing: 0.12em;
+    }
+
+    .reserve-lead {
+      margin: 0 0 28px;
+      font-size: 0.98rem;
+      line-height: 1.85;
+      color: #555;
+      background: #faf8f4;
+      border: 1px solid #ece6da;
+      border-radius: 8px;
+      padding: 14px 18px;
+    }
+
+    .reserve-lead strong {
+      color: #6b4f3f;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
     }
 
     .container label {
-      display: block;
-      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 22px;
       font-weight: bold;
+      color: #333;
+      font-size: 1.02rem;
+    }
+
+    .badge-req,
+    .badge-opt {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: normal;
+      padding: 1px 7px;
+      border-radius: 4px;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-req {
+      background: #6b4f3f;
+      color: #ffffff;
+    }
+
+    .badge-opt {
+      background: #e8e2d5;
+      color: #555;
     }
 
     .container input,
-    .container select {
+    .container select,
+    .container textarea {
       width: 100%;
       box-sizing: border-box;
-      padding: 10px 12px;
-      margin-top: 6px;
-      border: 1px solid #ccc;
+      padding: 11px 14px;
+      margin-top: 7px;
+      border: 1px solid #cfc6b6;
       border-radius: 6px;
+      background: #fff;
       font-family: inherit;
       font-size: 1rem;
+      color: #333;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .container input:focus,
+    .container select:focus,
+    .container textarea:focus {
+      outline: none;
+      border-color: #6b4f3f;
+      box-shadow: 0 0 0 3px rgba(107, 79, 63, 0.12);
+    }
+
+    .container textarea {
+      min-height: 110px;
+      resize: vertical;
+      line-height: 1.75;
+    }
+
+    .reserve-note {
+      margin: 22px 0 0;
+      font-size: 0.9rem;
+      line-height: 1.8;
+      color: #666;
     }
 
     .container button[type="submit"] {
       margin-top: 28px;
       width: 100%;
+      padding: 14px;
+      font-size: 1.08rem;
+      letter-spacing: 0.1em;
+    }
+
+    .reserve-back {
+      margin-top: 18px;
+      text-align: center;
+    }
+
+    .reserve-back a {
+      font-size: 0.92rem;
+      color: #6b4f3f;
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
 
     @media (max-width: 768px) {
       .container {
-        margin: 20px 15px;
-        padding: 25px 20px;
+        margin: 24px 16px;
+        padding: 28px 20px;
+      }
+
+      .container h2 {
+        font-size: 1.48rem;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .container input,
+      .container select,
+      .container textarea {
+        font-size: 16px;
       }
     }
   </style>
@@ -57,61 +162,152 @@
   <div id="commonDrawer"></div>
 
   <div class="container">
-    <h2>ご宿泊予約</h2>
+    <h2>ご宿泊予約・お問い合わせ</h2>
+    <p class="reserve-lead">
+      <strong>チェックイン 15:00 ／ チェックアウト 10:00</strong><br>
+      ご希望のお日にちとお部屋をお選びのうえ、下記よりお申し込みください。
+    </p>
 
-    <!-- 既存のFormspreeのaction URLに書き換えてください -->
     <form id="reservationForm" action="https://formspree.io/f/xwvnlpbd" method="POST">
-      <label for="name">お名前</label>
-      <input type="text" id="name" name="name" required>
+      <label for="name">お名前 <span class="badge-req">必須</span></label>
+      <input type="text" id="name" name="name" placeholder="例：桜井 静" required>
 
-      <label for="email">メールアドレス</label>
-      <input type="email" id="email" name="email" required>
+      <label for="email">メールアドレス <span class="badge-req">必須</span></label>
+      <input type="email" id="email" name="email" placeholder="example@sakura-an.jp" required>
 
-      <label for="date">宿泊日</label>
-      <input type="date" id="date" name="date" required>
+      <div class="form-row">
+        <div>
+          <label for="date">ご宿泊日 <span class="badge-req">必須</span></label>
+          <input type="date" id="date" name="date" required>
+        </div>
 
-      <label for="guests">ご宿泊人数</label>
-      <input type="number" id="guests" name="guests" min="1" value="1" required>
+        <div>
+          <label for="nights">ご宿泊数 <span class="badge-req">必須</span></label>
+          <select id="nights" name="nights" required>
+            <option value="1泊2日" selected>1泊2日</option>
+            <option value="2泊3日">2泊3日</option>
+            <option value="3泊4日">3泊4日</option>
+            <option value="4泊5日以上">4泊5日以上</option>
+          </select>
+        </div>
+      </div>
 
-      <label for="room">お部屋</label>
-      <select id="room" name="room" required></select>
+      <div class="form-row">
+        <div>
+          <label for="guests">ご宿泊人数 <span class="badge-req">必須</span></label>
+          <input type="number" id="guests" name="guests" min="1" max="6" value="1" required>
+        </div>
 
-      <button type="submit" class="btn">予約する</button>
+        <div>
+          <label for="room">ご希望のお部屋 <span class="badge-req">必須</span></label>
+          <select id="room" name="room" required></select>
+        </div>
+      </div>
+
+      <label for="shuttle">送迎車のご希望 <span class="badge-opt">任意</span></label>
+      <select id="shuttle" name="shuttle">
+        <option value="希望する（最寄り駅より約25分）">希望する（最寄り駅より約25分）</option>
+        <option value="希望しない">希望しない</option>
+        <option value="未定・相談したい">未定・相談したい</option>
+      </select>
+
+      <label for="message">ご要望・お問い合わせ内容 <span class="badge-opt">任意</span></label>
+      <textarea id="message" name="message" placeholder="到着予定時刻や食事のご相談、その他ご質問などがございましたらご記入ください。"></textarea>
+
+      <p class="reserve-note">
+        ※ 地図には記されていない里のため、詳しい道順はご案内しておりません。ご予約確定後、お迎えにあがる時刻のみお知らせいたします。
+      </p>
+
+      <button type="submit" class="btn">予約を申し込む</button>
     </form>
+
+    <div class="reserve-back">
+      <a href="index.html">トップページへ戻る</a>
+    </div>
   </div>
 
-  <footer>
-    © 2026 静寂の宿 さくら庵
+  <footer class="sakura-footer">
+    <div class="sakura-footer-inner">
+      <ul class="footer-main-list">
+        <li>
+          <a href="index.html">
+            <span>トップ</span>
+            <span class="footer-arrow">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="index.html#rooms">
+            <span>客室</span>
+            <span class="footer-arrow">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="index.html#access">
+            <span>アクセス</span>
+            <span class="footer-arrow">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="news.html">
+            <span>お知らせ</span>
+            <span class="footer-arrow">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="faq.html">
+            <span>よくあるご質問</span>
+            <span class="footer-arrow">→</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="footer-sub-bar">
+        <div class="footer-sub-left">
+          <a href="reservation.html">お問い合わせ</a>
+          <a href="privacy.html">プライバシーポリシー</a>
+
+          <div class="footer-sns-links" aria-label="SNSリンク">
+            <a href="https://x.com/" target="_blank" rel="noopener noreferrer">X</a>
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube</a>
+          </div>
+
+          <span class="footer-copyright">© 2026 静寂の宿 さくら庵</span>
+        </div>
+
+        <div class="footer-brand-name">静寂の宿 さくら庵</div>
+      </div>
+    </div>
   </footer>
 
   <script src="js/common.js?v=4"></script>
   <script>
     const BASE_ROOMS = ["春の間", "月影の間", "翠の間", "宵闇の間", "桜灯の間"];
 
-function refreshReservationRooms() {
-  const selectEl = document.getElementById("room");
-  if (!selectEl) return;
+    function refreshReservationRooms() {
+      const selectEl = document.getElementById("room");
+      if (!selectEl) return;
 
-  const params = new URLSearchParams(window.location.search);
-  const rawRoom = params.get("room");
-  const requestedRoom = rawRoom ? decodeURIComponent(rawRoom) : "";
-  const fromKioku = params.get("from") === "kioku";
+      const params = new URLSearchParams(window.location.search);
+      const rawRoom = params.get("room");
+      const requestedRoom = rawRoom ? decodeURIComponent(rawRoom) : "";
+      const fromKioku = params.get("from") === "kioku";
 
-  // 「記憶の間」ページからの遷移（?from=kioku&room=記憶の間）のときだけ選択肢に追加
-  const allowKioku = fromKioku && requestedRoom === "記憶の間";
-  const options = allowKioku ? [...BASE_ROOMS, "記憶の間"] : BASE_ROOMS;
+      // 「記憶の間」ページからの遷移（?from=kioku&room=記憶の間）のときだけ選択肢に追加
+      const allowKioku = fromKioku && requestedRoom === "記憶の間";
+      const options = allowKioku ? [...BASE_ROOMS, "記憶の間"] : BASE_ROOMS;
 
-  selectEl.innerHTML = "";
-  options.forEach((roomName) => {
-    const opt = document.createElement("option");
-    opt.value = roomName;
-    opt.textContent = roomName;
-    if (allowKioku && roomName === "記憶の間") {
-      opt.selected = true;
+      selectEl.innerHTML = "";
+      options.forEach((roomName) => {
+        const opt = document.createElement("option");
+        opt.value = roomName;
+        opt.textContent = roomName;
+        if (requestedRoom && roomName === requestedRoom) {
+          opt.selected = true;
+        }
+        selectEl.appendChild(opt);
+      });
     }
-    selectEl.appendChild(opt);
-  });
-}
 
     window.refreshReservationRooms = refreshReservationRooms;
     document.addEventListener("DOMContentLoaded", refreshReservationRooms);
