@@ -161,7 +161,19 @@
         accessEcho.classList.add("show");
       });
     }
+    // 隠しボタン経由のフラグを残して記憶の間へ案内
+    const hiddenGate = document.getElementById("hiddenKiokuGate");
+    if (hiddenGate) {
+      hiddenGate.addEventListener("click", () => {
+        try {
+          sessionStorage.setItem("kioku_gate_passed", "1");
+        } catch (err) {
+          // ストレージ制限時も遷移は妨げない
+        }
+      });
+    }
   </script>
+  
 
 </body>
 </html>
