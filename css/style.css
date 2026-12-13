@@ -924,10 +924,12 @@ body.kioku-theme footer {
     -webkit-text-size-adjust: 100%;
   }
 
-  /* ヘッダー：横幅に収まりやすく調整 */
+  /* ヘッダー：縦並びでも横幅に収まりやすく調整 */
   .site-header {
+    flex-direction: column;
+    align-items: center;
     padding: 12px 14px;
-    gap: 8px;
+    gap: 10px;
   }
 
   .header-left {
@@ -937,20 +939,20 @@ body.kioku-theme footer {
 
   .logo a {
     font-size: 0.98rem;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
 
   .nav {
-    gap: 10px;
-    font-size: 0.82rem;
-    flex-shrink: 0;
+    gap: 16px;
+    font-size: 0.88rem;
+    flex-wrap: wrap;
+    justify-content: center;
   }
 
   /* ヒーローセクション */
   .hero {
-    min-height: 62vh;
+    min-height: 58vh;
+    height: auto;
+    padding: 48px 0;
   }
 
   .hero-overlay h1 {
@@ -964,7 +966,7 @@ body.kioku-theme footer {
     padding: 0 16px;
   }
 
-  /* セクション余白・見出し */
+  /* セクション余白・見出し・紹介文 */
   .section {
     padding: 44px 16px;
   }
@@ -974,6 +976,22 @@ body.kioku-theme footer {
     margin-bottom: 22px;
   }
 
+  .about {
+    padding: 52px 18px;
+  }
+
+  .about .lead {
+    font-size: 1.12rem;
+    line-height: 1.9;
+    margin-bottom: 22px;
+  }
+
+  .about p {
+    font-size: 1rem;
+    line-height: 1.95;
+    margin-bottom: 20px;
+  }
+
   /* 客室カード：1列でゆとりを持たせる */
   .rooms {
     grid-template-columns: 1fr;
@@ -981,7 +999,7 @@ body.kioku-theme footer {
   }
 
   .card img {
-    height: 190px;
+    aspect-ratio: 16 / 9;
   }
 
   .card-content .btn,
