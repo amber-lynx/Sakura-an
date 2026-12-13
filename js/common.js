@@ -55,9 +55,12 @@
 
     const closeSequence = () => {
       overlay.classList.remove("active");
-      setTimeout(() => overlay.remove(), 700);
+      setTimeout(() => {
+        overlay.remove();
+        window.dispatchEvent(new Event("kiokuSequenceFinished"));
+      }, 700);
     };
-
+    
     // 右下のボタンを押した時のみ閉じる（背景クリックでは閉じない）
     document.getElementById("seqCloseBtn")?.addEventListener("click", closeSequence);
   }
