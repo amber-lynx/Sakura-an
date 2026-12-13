@@ -129,7 +129,7 @@ function refreshReservationRooms() {
           "Accept": "application/json"
         }
       })
-        .then((response) => {
+        .then(async (response) => {
           if (response.ok) {
             if (room === "記憶の間") {
               window.location.href = "complete_special.html";
@@ -137,7 +137,9 @@ function refreshReservationRooms() {
               window.location.href = "complete.html";
             }
           } else {
-            alert("送信に失敗しました。");
+            const errText = await response.text();
+            console.error("Formspreeエラー:", response.status, errText);
+            alert("送信エラー（" + response.status + "）: " + errText);
           }
         })
         .catch(() => {
