@@ -111,73 +111,6 @@
     </div>
   </section>
 
-  <!-- お知らせ -->
-  <section class="section news" id="news">
-    <h2>お知らせ</h2>
-    <div class="news-list">
-      <article class="news-item">
-        <time class="news-date" datetime="2026-12-01">2026.12.01</time>
-        <span class="news-tag">ご案内</span>
-        <p class="news-title">冬の静寂と送迎車のご案内について</p>
-        <p class="news-body">
-          山あいの里では朝晩の冷え込みが深まっております。最寄り駅からの送迎車はご予約状況に合わせて運行いたしますので、到着時間はお早めにお知らせください。
-        </p>
-      </article>
-
-      <article class="news-item">
-        <time class="news-date" datetime="2026-10-15">2026.10.15</time>
-        <span class="news-tag">客室</span>
-        <p class="news-title">秋の夜長を過ごす客室照明の調整を行いました</p>
-        <p class="news-body">
-          各客室でより落ち着いてお過ごしいただけるよう、灯りのトーンを整えました。読書や語らいのひとときにお役立てください。
-        </p>
-      </article>
-
-      <article class="news-item">
-        <time class="news-date" datetime="2026-08-20">2026.08.20</time>
-        <span class="news-tag">その他</span>
-        <p class="news-title">館内案内図の表記に関するお知らせ</p>
-        <p class="news-body">
-          当館の周辺は山あいの静かな環境のため、一般的な地図には載っていない道筋がございます。ご来館の際は案内をお確かめください。
-        </p>
-      </article>
-    </div>
-  </section>
-
-  <!-- よくあるご質問 -->
-  <section class="section faq" id="faq">
-    <h2>よくあるご質問</h2>
-    <div class="faq-list">
-      <details class="faq-item">
-        <summary class="faq-question">チェックイン・チェックアウトは何時ですか？</summary>
-        <div class="faq-answer">
-          <p>チェックインは15:00、チェックアウトは10:00となっております。</p>
-        </div>
-      </details>
-
-      <details class="faq-item">
-        <summary class="faq-question">送迎車はどのように利用できますか？</summary>
-        <div class="faq-answer">
-          <p>最寄り駅より送迎車にて約25分です。ご希望の時間がある場合は、宿泊予約の際にご相談ください。</p>
-        </div>
-      </details>
-
-      <details class="faq-item">
-        <summary class="faq-question">詳しい地図や道順はどこにありますか？</summary>
-        <div class="faq-answer">
-          <p>地図には記されていない里のため、詳しい道順はご案内しておりません。</p>
-        </div>
-      </details>
-
-      <details class="faq-item">
-        <summary class="faq-question">予約の変更や問い合わせはどこからできますか？</summary>
-        <div class="faq-answer">
-          <p>フッターの「お問い合わせ」または「ご宿泊予約」ページよりご連絡いただけます。</p>
-        </div>
-      </details>
-    </div>
-  </section>
-
   <!-- 隠し入口（5つのワード解放後・演出終了後に表示） -->
   <div class="hidden-gate-area" id="hiddenGateArea" style="display: none;">
     <a href="rooms/kioku.html" id="hiddenKiokuGate" class="hidden-gate-btn" aria-label="……">
@@ -223,4 +156,105 @@
 
       <!-- 下段：お問い合わせ・プライバシーポリシー・各SNS・コピーライト・宿名 -->
       <div class="footer-sub-bar">
-        <div class="footer-
+        <div class="footer-sub-left">
+          <a href="reservation.html">お問い合わせ</a>
+          <a href="#privacy">プライバシーポリシー</a>
+
+          <!-- 各SNSリンク（必要に応じて増減・URL変更してください） -->
+          <div class="footer-sns-links" aria-label="SNSリンク">
+            <a href="https://x.com/" target="_blank" rel="noopener noreferrer">X</a>
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube</a>
+          </div>
+
+          <span class="footer-copyright">© 2026 静寂の宿 さくら庵</span>
+          <button type="button" class="footer-reset-btn" id="resetPuzzleBtn">記憶をリセット</button>
+        </div>
+
+        <div class="footer-brand-name">静寂の宿 さくら庵</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/common.js?v=3"></script>
+  <script>
+    const cards = document.querySelectorAll(".card");
+
+    function revealCards() {
+      const triggerBottom = window.innerHeight * 0.95;
+      cards.forEach((card) => {
+        const rect = card.getBoundingClientRect();
+        if (rect.top < triggerBottom) {
+          card.classList.add("show");
+        }
+      });
+    }
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("show");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.05 }
+      );
+      cards.forEach((card) => observer.observe(card));
+    }
+
+    window.addEventListener("scroll", revealCards, { passive: true });
+    window.addEventListener("resize", revealCards);
+    document.addEventListener("DOMContentLoaded", revealCards);
+    revealCards();
+
+    // アクセス案内の裏メッセージ演出
+    const accessNote = document.getElementById("accessSecretNote");
+    const accessEcho = document.getElementById("accessEcho");
+    if (accessNote && accessEcho) {
+      accessNote.addEventListener("click", () => {
+        accessNote.classList.add("revealed");
+        accessEcho.textContent = "……辿り着くかどうかは、あなたの記憶次第です。";
+        accessEcho.classList.add("show");
+      });
+    }
+
+    // 隠しボタンの表示制御（すでに解放済みなら表示、演出終了後にも表示）
+    function updateHiddenGateVisibility() {
+      const area = document.getElementById("hiddenGateArea");
+      if (!area) return;
+      if (window.SAKURA_CONFIG && window.SAKURA_CONFIG.isSpecialRoomUnlocked()) {
+        area.style.display = "";
+      }
+    }
+
+    updateHiddenGateVisibility();
+    window.addEventListener("kiokuSequenceFinished", updateHiddenGateVisibility);
+
+    // 隠しボタン経由のフラグを残して記憶の間へ案内
+    const hiddenGate = document.getElementById("hiddenKiokuGate");
+    if (hiddenGate) {
+      hiddenGate.addEventListener("click", () => {
+        try {
+          sessionStorage.setItem("kioku_gate_passed", "1");
+        } catch (err) {
+          // ストレージ制限時も遷移は妨げない
+        }
+      });
+    }
+
+    // 記憶ギミックのリセットボタン
+    const resetPuzzleBtn = document.getElementById("resetPuzzleBtn");
+    if (resetPuzzleBtn) {
+      resetPuzzleBtn.addEventListener("click", () => {
+        if (typeof window.resetMemoryPuzzle === "function") {
+          window.resetMemoryPuzzle();
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>
