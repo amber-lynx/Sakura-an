@@ -662,3 +662,71 @@ footer {
 .seq-close-btn:hover {
   background: rgba(201, 166, 107, 0.2);
 }
+/* =========================
+   「記憶の間」専用ダークテーマ
+========================= */
+body.kioku-theme {
+  background: #0e0b0a;
+  color: #e6dfd5;
+}
+
+body.kioku-theme .kioku-hero::after {
+  background: rgba(5, 3, 2, 0.65);
+}
+
+body.kioku-theme .room-intro h2 {
+  color: #ebd8b7;
+  border-bottom-color: #8c6a46;
+}
+
+body.kioku-theme .room-intro p {
+  color: #d5ccc0;
+}
+
+body.kioku-theme .spec-box {
+  background: #181311;
+  border-color: #362922;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+}
+
+body.kioku-theme .spec-box h2 {
+  color: #ebd8b7;
+  border-bottom-color: #8c6a46;
+}
+
+body.kioku-theme .spec-table tr {
+  border-bottom-color: #29201b;
+}
+
+body.kioku-theme .spec-table th {
+  color: #c9a66b;
+}
+
+body.kioku-theme .spec-table td {
+  color: #e6dfd5;
+}
+
+body.kioku-theme .btn.kioku-reserve-btn {
+  background: #5e2c26;
+  color: #f7efe4;
+  border: 1px solid #a87b56;
+}
+
+body.kioku-theme .btn.kioku-reserve-btn:hover {
+  background: #783830;
+}
+
+body.kioku-theme .btn-secondary {
+  background: #241d1a;
+  color: #d5ccc0;
+  border: 1px solid #3d312b;
+}
+
+body.kioku-theme .btn-secondary:hover {
+  background: #302622;
+}
+
+body.kioku-theme footer {
+  background: #070504;
+  border-top: 1px solid #221a16;
+}
