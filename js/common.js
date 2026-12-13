@@ -33,7 +33,6 @@
     return ROOMS.every((r) => collected.includes(r.key));
   }
 
-  // 5つ揃った時の全画面解放演出
   function playUnlockSequence() {
     if (document.getElementById("kiokuSequenceOverlay")) return;
 
@@ -65,7 +64,6 @@
     });
   }
 
-  // ワードクリック時の処理（途中進捗は出さない）
   window.collectMemoryFragment = function (roomKey) {
     const room = ROOMS.find((r) => r.key === roomKey);
     if (!room) return;
@@ -129,7 +127,6 @@
       (r) => `<li><a href="${roomsPrefix}${r.file}">${r.name}</a></li>`
     ).join("");
 
-    // 未解放時は「記憶の間」の存在自体をメニューに出さない
     const specialRoomHtml = unlocked
       ? `<li class="special-unlocked"><a href="${roomsPrefix}${SPECIAL_ROOM.file}">${SPECIAL_ROOM.name}</a></li>`
       : "";
@@ -174,7 +171,6 @@
     }
   }
 
-  // 各ページの .clue-word に自動でイベントを紐付け
   function initClueWords() {
     const collected = getCollectedFragments();
     document.querySelectorAll(".clue-word").forEach((el) => {
