@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>宵闇の間 | 静寂の宿 さくら庵</title>
-  <link rel="stylesheet" href="../css/style.css?v=7">
+  <link rel="stylesheet" href="../css/style.css?v=8">
 </head>
 <body>
 
@@ -24,8 +24,8 @@
       <h2>お部屋のご案内</h2>
       <p>
         落ち着いた照明と深みのある色調が魅力の客室です。<br>
-        宵闇が部屋を包む頃、ぼやけていた過去の<span class="clue-word" data-room="yoiyami" data-word="輪郭">輪郭</span>が、<br>
-        まるでそこに誰かがいたかのように静かに浮かび上がります。
+        宵闇が部屋を満たす頃、ぼやけていた過去の<span class="clue-word" data-room="yoiyami">輪郭</span>が、<br>
+        まるでそこに誰かがいたかのように鮮明になります。
       </p>
     </section>
 
@@ -34,7 +34,7 @@
       <table class="spec-table">
         <tr>
           <th>広さ</th>
-          <td>12畳</td>
+          <td>12畳（リビングスペース付き）</td>
         </tr>
         <tr>
           <th>定員</th>
@@ -42,7 +42,11 @@
         </tr>
         <tr>
           <th>設備</th>
-          <td>Wi-Fi / 冷暖房 / 冷蔵庫 / 温水洗浄便座</td>
+          <td>Wi-Fi / 冷暖房 / 冷蔵庫 / 電気ケトル / 温水洗浄便座</td>
+        </tr>
+        <tr>
+          <th>アメニティ</th>
+          <td>浴衣 / 足袋 / タオル一式 / 煎茶セット</td>
         </tr>
         <tr>
           <th>ご宿泊料金</th>
@@ -61,20 +65,6 @@
     <a href="../index.html" style="color:white;text-decoration:none;">トップへ戻る</a>
   </footer>
 
-  <script src="../js/common.js?v=7"></script>
-  <script>
-    document.querySelectorAll(".clue-word").forEach((el) => {
-      const roomKey = el.dataset.room;
-      const wordLabel = el.dataset.word;
-      const collected = window.SAKURA_CONFIG?.getCollectedFragments() || [];
-      if (collected.includes(roomKey)) {
-        el.classList.add("collected");
-      }
-      el.addEventListener("click", () => {
-        el.classList.add("collected");
-        window.collectMemoryFragment(roomKey, wordLabel);
-      });
-    });
-  </script>
+  <script src="../js/common.js?v=8"></script>
 </body>
 </html>
