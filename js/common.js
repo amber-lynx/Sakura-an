@@ -162,6 +162,8 @@
           <ul>
             <li><a href="${rootPrefix}index.html">トップページ</a></li>
             <li><a href="${rootPrefix}index.html#rooms">客室一覧</a></li>
+            <li><a href="${rootPrefix}news.html">お知らせ</a></li>
+            <li><a href="${rootPrefix}faq.html">よくあるご質問</a></li>
             <li class="menu-category">― 各部屋のご案内 ―</li>
             ${roomListHtml}
             <li><a href="${rootPrefix}reservation.html" class="menu-reserve-btn">ご宿泊予約</a></li>
