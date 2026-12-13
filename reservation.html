@@ -95,17 +95,18 @@ function refreshReservationRooms() {
   const params = new URLSearchParams(window.location.search);
   const rawRoom = params.get("room");
   const requestedRoom = rawRoom ? decodeURIComponent(rawRoom) : "";
+  const fromKioku = params.get("from") === "kioku";
 
-  const unlocked = window.SAKURA_CONFIG && window.SAKURA_CONFIG.isSpecialRoomUnlocked();
-  const includeSpecial = unlocked || requestedRoom === "記憶の間";
-  const options = includeSpecial ? [...BASE_ROOMS, "記憶の間"] : BASE_ROOMS;
+  // 「記憶の間」ページからの遷移（?from=kioku&room=記憶の間）のときだけ選択肢に追加
+  const allowKioku = fromKioku && requestedRoom === "記憶の間";
+  const options = allowKioku ? [...BASE_ROOMS, "記憶の間"] : BASE_ROOMS;
 
   selectEl.innerHTML = "";
   options.forEach((roomName) => {
     const opt = document.createElement("option");
     opt.value = roomName;
     opt.textContent = roomName;
-    if (requestedRoom && requestedRoom === roomName) {
+    if (allowKioku && roomName === "記憶の間") {
       opt.selected = true;
     }
     selectEl.appendChild(opt);
