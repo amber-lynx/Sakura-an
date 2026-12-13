@@ -639,23 +639,109 @@ footer {
     font-size: 1.1rem;
   }
 }
-/* 謎解き用の隠しクリックワード（さりげない違和感） */
+/* =========================
+   謎解きワード＆全画面解放演出
+========================= */
 .clue-word {
   cursor: pointer;
   border-bottom: 1px dotted rgba(107, 79, 63, 0.35);
-  transition: color 0.25s, border-color 0.25s, background-color 0.25s;
+  transition: color 0.35s, border-color 0.35s, text-shadow 0.35s;
   padding: 0 2px;
-  border-radius: 2px;
 }
 
 .clue-word:hover {
   color: #6b4f3f;
   border-bottom-color: #6b4f3f;
-  background-color: rgba(107, 79, 63, 0.08);
 }
 
+/* クリック済みはほんのり色が深まるだけ（進捗数字は出さない） */
 .clue-word.collected {
   color: #6b4f3f;
-  border-bottom-style: solid;
-  border-bottom-color: #8a6a55;
+  border-bottom-color: rgba(107, 79, 63, 0.7);
+}
+
+/* クリックした瞬間の静かな光の余韻 */
+.clue-word.pulse {
+  text-shadow: 0 0 10px rgba(180, 130, 85, 0.75);
+}
+
+/* 5つ揃った瞬間の暗転演出オーバーレイ */
+.kioku-sequence-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(14, 10, 8, 0.94);
+  color: #f4ece1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  z-index: 3000;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.kioku-sequence-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.kioku-sequence-box {
+  max-width: 640px;
+}
+
+.kioku-sequence-box .seq-line {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 1s ease, transform 1s ease;
+  letter-spacing: 0.14em;
+  line-height: 2.2;
+}
+
+.kioku-sequence-overlay.active .seq-1 {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.4s;
+  font-size: 1.25rem;
+}
+
+.kioku-sequence-overlay.active .seq-2 {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 1.6s;
+  font-size: 1.25rem;
+}
+
+.kioku-sequence-overlay.active .seq-3 {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 2.9s;
+  font-size: 1.35rem;
+  color: #e6c697;
+  margin-top: 24px;
+  font-weight: bold;
+}
+
+.seq-close-btn {
+  margin-top: 38px;
+  padding: 12px 34px;
+  background: transparent;
+  color: #f4ece1;
+  border: 1px solid #c9a66b;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 1.05rem;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.8s ease 3.8s, background-color 0.3s;
+}
+
+.kioku-sequence-overlay.active .seq-close-btn {
+  opacity: 1;
+}
+
+.seq-close-btn:hover {
+  background: rgba(201, 166, 107, 0.2);
 }
