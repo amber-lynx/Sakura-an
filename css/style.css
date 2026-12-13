@@ -465,7 +465,7 @@ footer {
   visibility: visible;
 }
 /* =========================
-   Room Detail Page (高級旅館風アップグレード)
+   Room Detail Page (文字サイズ拡大・読みやすさ重視)
 ========================= */
 .room-hero {
   position: relative;
@@ -484,78 +484,79 @@ footer {
   content: "";
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.45);
+  background: rgba(0, 0, 0, 0.48);
 }
 
 .room-hero-content {
   position: relative;
   z-index: 2;
   color: #fff;
-  padding: 0 20px;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+  padding: 0 24px;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.75);
 }
 
 .room-hero-content .room-sub {
-  font-size: 0.95rem;
+  font-size: 1.1rem;
   letter-spacing: 0.2em;
-  opacity: 0.9;
-  margin-bottom: 8px;
+  opacity: 0.95;
+  margin-bottom: 10px;
 }
 
 .room-hero-content h1 {
-  margin: 0 0 12px;
-  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  margin: 0 0 14px;
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
   font-weight: normal;
   letter-spacing: 0.15em;
 }
 
 .room-hero-content p {
   margin: 0;
-  font-size: clamp(0.95rem, 2vw, 1.2rem);
+  font-size: clamp(1.15rem, 2.4vw, 1.5rem);
   letter-spacing: 0.08em;
 }
 
 .room-wrapper {
-  max-width: 860px;
-  margin: 60px auto;
-  padding: 0 20px;
+  max-width: 900px;
+  margin: 65px auto;
+  padding: 0 24px;
 }
 
 .room-intro {
   text-align: center;
-  margin-bottom: 55px;
+  margin-bottom: 60px;
 }
 
 .room-intro h2 {
   display: inline-block;
   border-bottom: 2px solid #6b4f3f;
-  padding: 0 20px 10px;
-  margin-bottom: 24px;
+  padding: 0 24px 12px;
+  margin-bottom: 28px;
+  font-size: 1.8rem;
   font-weight: normal;
   letter-spacing: 0.1em;
 }
 
 .room-intro p {
-  font-size: 1.05rem;
-  line-height: 2.1;
-  color: #444;
-  max-width: 680px;
+  font-size: 1.25rem;
+  line-height: 2.15;
+  color: #333;
+  max-width: 740px;
   margin: 0 auto;
 }
 
-/* 客室スペック表（和風カード枠） */
+/* 客室スペック表 */
 .spec-box {
   background: #ffffff;
   border: 1px solid #dfd7c8;
-  border-radius: 10px;
-  padding: 35px 40px;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
-  margin-bottom: 45px;
+  border-radius: 12px;
+  padding: 40px 44px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+  margin-bottom: 50px;
 }
 
 .spec-box h2 {
   margin-top: 0;
-  font-size: 1.3rem;
+  font-size: 1.6rem;
   font-weight: normal;
   letter-spacing: 0.08em;
 }
@@ -576,15 +577,18 @@ footer {
 .spec-table th {
   width: 28%;
   text-align: left;
-  padding: 16px 12px;
+  padding: 18px 14px;
   color: #6b4f3f;
+  font-size: 1.15rem;
   font-weight: bold;
   vertical-align: top;
 }
 
 .spec-table td {
-  padding: 16px 12px;
-  color: #333;
+  padding: 18px 14px;
+  color: #222;
+  font-size: 1.15rem;
+  line-height: 1.8;
 }
 
 .room-cta {
@@ -592,29 +596,46 @@ footer {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 16px;
+  gap: 18px;
 }
 
 .room-cta .btn {
   margin-top: 0;
-  min-width: 200px;
+  min-width: 230px;
+  padding: 15px 34px;
+  font-size: 1.15rem;
 }
 
 @media (max-width: 600px) {
+  .room-intro h2 {
+    font-size: 1.55rem;
+  }
+  .room-intro p {
+    font-size: 1.12rem;
+    line-height: 2;
+  }
   .spec-box {
-    padding: 25px 20px;
+    padding: 28px 22px;
+  }
+  .spec-box h2 {
+    font-size: 1.4rem;
   }
   .spec-table th,
   .spec-table td {
     display: block;
     width: 100%;
     padding: 8px 0;
+    font-size: 1.1rem;
   }
   .spec-table th {
-    padding-top: 14px;
+    padding-top: 16px;
     padding-bottom: 2px;
   }
   .spec-table td {
-    padding-bottom: 14px;
+    padding-bottom: 16px;
+  }
+  .room-cta .btn {
+    width: 100%;
+    font-size: 1.1rem;
   }
 }
