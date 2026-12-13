@@ -143,6 +143,17 @@
       const kiokuCard = document.getElementById("kiokuCard");
       if (kiokuCard) kiokuCard.style.display = "";
     }
+
+    // アクセス案内の裏メッセージ演出
+    const accessNote = document.getElementById("accessSecretNote");
+    const accessEcho = document.getElementById("accessEcho");
+    if (accessNote && accessEcho) {
+      accessNote.addEventListener("click", () => {
+        accessNote.classList.add("revealed");
+        accessEcho.textContent = "……辿り着くかどうかは、あなたの記憶次第です。";
+        accessEcho.classList.add("show");
+      });
+    }
   </script>
 
 </body>
