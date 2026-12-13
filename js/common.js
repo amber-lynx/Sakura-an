@@ -83,16 +83,11 @@
       if (typeof window.refreshReservationRooms === "function") {
         window.refreshReservationRooms();
       }
-      const kiokuCard = document.getElementById("kiokuCard");
-      if (kiokuCard) kiokuCard.style.display = "";
-
       playUnlockSequence();
     }
   };
 
   function renderMenu() {
-    const unlocked = isSpecialRoomUnlocked();
-
     const headerTarget = document.getElementById("commonHeader");
     const menuTarget = document.getElementById("commonDrawer");
 
@@ -127,10 +122,6 @@
       (r) => `<li><a href="${roomsPrefix}${r.file}">${r.name}</a></li>`
     ).join("");
 
-    const specialRoomHtml = unlocked
-      ? `<li class="special-unlocked"><a href="${roomsPrefix}${SPECIAL_ROOM.file}">${SPECIAL_ROOM.name}</a></li>`
-      : "";
-
     if (menuTarget) {
       menuTarget.innerHTML = `
         <nav class="nav-menu" id="navMenu">
@@ -143,7 +134,6 @@
             <li><a href="${rootPrefix}index.html#rooms">客室一覧</a></li>
             <li class="menu-category">― 各部屋のご案内 ―</li>
             ${roomListHtml}
-            ${specialRoomHtml}
             <li><a href="${rootPrefix}reservation.html" class="menu-reserve-btn">ご宿泊予約</a></li>
           </ul>
         </nav>
