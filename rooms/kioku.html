@@ -5,6 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>記憶の間 | 静寂の宿 さくら庵</title>
   <link rel="stylesheet" href="../css/style.css?v=9">
+  <script>
+  (function () {
+    let allowed = false;
+    try {
+      allowed = sessionStorage.getItem("kioku_gate_passed") === "1";
+      // 一度入ったら使うか、保持するかはお好みで調整できます
+    } catch (err) {
+      allowed = false;
+    }
+    if (!allowed) {
+      window.location.replace("../index.html");
+    }
+  })();
+</script>
 </head>
 <body class="kioku-theme">
 
