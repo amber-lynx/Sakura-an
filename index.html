@@ -11,8 +11,20 @@
 
   <!-- 共通ナビ -->
   <header class="site-header">
-    <div class="logo">
-      <a href="index.html">静寂の宿 さくら庵</a>
+    <div class="header-left">
+      <!-- 左上の「≡ メニュー」ボタン -->
+      <button type="button" class="hamburger-btn" id="hamburger">
+        <span class="hamburger-icon">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+        <span class="menu-text">メニュー</span>
+      </button>
+
+      <div class="logo">
+        <a href="index.html">静寂の宿 さくら庵</a>
+      </div>
     </div>
 
     <nav>
@@ -22,17 +34,14 @@
         <li><a href="index.html#access">アクセス</a></li>
       </ul>
     </nav>
-
-    <!-- ハンバーガーボタン -->
-    <div class="hamburger" id="hamburger">
-      <span></span>
-      <span></span>
-      <span></span>
-    </div>
   </header>
 
-  <!-- ハンバーガーメニュー（スライドメニュー本体） -->
+  <!-- 左から出るスライドメニュー本体 -->
   <nav class="nav-menu" id="navMenu">
+    <div class="nav-menu-header">
+      <span>静寂の宿 さくら庵</span>
+      <button type="button" class="close-btn" id="closeBtn">×</button>
+    </div>
     <ul>
       <li><a href="index.html">トップページ</a></li>
       <li><a href="index.html#rooms">客室一覧</a></li>
@@ -145,7 +154,7 @@
     © 2026 静寂の宿 さくら庵
   </footer>
 
-  <!-- スクロールアニメーション & ハンバーガーメニュー開閉 -->
+  <!-- スクロールアニメーション & 左スライドメニュー開閉 -->
   <script>
     const cards = document.querySelectorAll(".card");
 
@@ -158,3 +167,33 @@
     },{ threshold: 0.2 });
 
     cards.forEach(card => {
+      observer.observe(card);
+    });
+
+    // メニューの開閉処理
+    const hamburger = document.getElementById("hamburger");
+    const closeBtn = document.getElementById("closeBtn");
+    const navMenu = document.getElementById("navMenu");
+    const menuOverlay = document.getElementById("menuOverlay");
+
+    function openMenu() {
+      navMenu.classList.add("active");
+      menuOverlay.classList.add("active");
+    }
+
+    function closeMenu() {
+      navMenu.classList.remove("active");
+      menuOverlay.classList.remove("active");
+    }
+
+    hamburger.addEventListener("click", openMenu);
+    closeBtn.addEventListener("click", closeMenu);
+    menuOverlay.addEventListener("click", closeMenu);
+
+    document.querySelectorAll(".nav-menu a").forEach(link => {
+      link.addEventListener("click", closeMenu);
+    });
+  </script>
+
+</body>
+</html>
