@@ -265,4 +265,954 @@ h2 {
    Room Detail Page
 ========================= */
 .room-hero {
-  position
+  position: relative;
+  height: 55vh;
+  min-height: 360px;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.room-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.48);
+}
+
+.room-hero-content {
+  position: relative;
+  z-index: 2;
+  color: #fff;
+  padding: 0 24px;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.75);
+}
+
+.room-hero-content .room-sub {
+  font-size: 1.1rem;
+  letter-spacing: 0.2em;
+  opacity: 0.95;
+  margin-bottom: 10px;
+}
+
+.room-hero-content h1 {
+  margin: 0 0 14px;
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  font-weight: normal;
+  letter-spacing: 0.15em;
+}
+
+.room-hero-content p {
+  margin: 0;
+  font-size: clamp(1.15rem, 2.4vw, 1.5rem);
+  letter-spacing: 0.08em;
+}
+
+.room-wrapper {
+  max-width: 900px;
+  margin: 65px auto;
+  padding: 0 24px;
+}
+
+.room-intro {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.room-intro h2 {
+  display: inline-block;
+  border-bottom: 2px solid #6b4f3f;
+  padding: 0 24px 12px;
+  margin-bottom: 28px;
+  font-size: 1.8rem;
+  font-weight: normal;
+  letter-spacing: 0.1em;
+}
+
+.room-intro p {
+  font-size: 1.25rem;
+  line-height: 2.15;
+  color: #333;
+  max-width: 740px;
+  margin: 0 auto;
+}
+
+.spec-box {
+  background: #ffffff;
+  border: 1px solid #dfd7c8;
+  border-radius: 12px;
+  padding: 40px 44px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+  margin-bottom: 50px;
+}
+
+.spec-box h2 {
+  margin-top: 0;
+  font-size: 1.6rem;
+  font-weight: normal;
+  letter-spacing: 0.08em;
+}
+
+.spec-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.spec-table tr {
+  border-bottom: 1px solid #ece6da;
+}
+
+.spec-table tr:last-child {
+  border-bottom: none;
+}
+
+.spec-table th {
+  width: 28%;
+  text-align: left;
+  padding: 18px 14px;
+  color: #6b4f3f;
+  font-size: 1.15rem;
+  font-weight: bold;
+  vertical-align: top;
+}
+
+.spec-table td {
+  padding: 18px 14px;
+  color: #222;
+  font-size: 1.15rem;
+  line-height: 1.8;
+}
+
+.room-cta {
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.room-cta .btn {
+  margin-top: 0;
+  min-width: 230px;
+  padding: 15px 34px;
+  font-size: 1.15rem;
+}
+
+@media (max-width: 600px) {
+  .room-intro h2 {
+    font-size: 1.55rem;
+  }
+  .room-intro p {
+    font-size: 1.12rem;
+    line-height: 2;
+  }
+  .spec-box {
+    padding: 28px 22px;
+  }
+  .spec-box h2 {
+    font-size: 1.4rem;
+  }
+  .spec-table th,
+  .spec-table td {
+    display: block;
+    width: 100%;
+    padding: 8px 0;
+    font-size: 1.1rem;
+  }
+  .spec-table th {
+    padding-top: 16px;
+    padding-bottom: 2px;
+  }
+  .spec-table td {
+    padding-bottom: 16px;
+  }
+  .room-cta .btn {
+    width: 100%;
+    font-size: 1.1rem;
+  }
+}
+
+/* =========================
+   Footer（リスト＆サブバー構成）
+========================= */
+.sakura-footer {
+  background: #262523;
+  color: #f3efe8;
+  padding: 56px 32px 36px;
+  margin-top: 72px;
+  font-family: "Hiragino Mincho ProN", serif;
+}
+
+.sakura-footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* 上部：横罫線付きメニュー */
+.footer-main-list {
+  list-style: none;
+  margin: 0 0 48px;
+  padding: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.footer-main-list li {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.footer-main-list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 4px;
+  color: #f3efe8;
+  text-decoration: none;
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  transition: color 0.25s ease, opacity 0.25s ease;
+}
+
+.footer-main-list a:hover {
+  color: #e6c697;
+}
+
+.footer-arrow {
+  font-size: 1rem;
+  transition: transform 0.25s ease;
+}
+
+.footer-main-list a:hover .footer-arrow {
+  transform: translateX(4px);
+}
+
+/* 下段：お問い合わせ・プライバシーポリシー・SNS・宿名 */
+.footer-sub-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.footer-sub-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  font-size: 0.78rem;
+  color: #d6d0c4;
+}
+
+.footer-sub-left a {
+  color: #d6d0c4;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.footer-sub-left a:hover {
+  color: #ffffff;
+}
+
+.footer-sns-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.footer-copyright {
+  color: #a9a296;
+  font-size: 0.74rem;
+}
+
+.footer-reset-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: #a9a296;
+  font-family: inherit;
+  font-size: 0.74rem;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.25s ease;
+}
+
+.footer-reset-btn:hover {
+  color: #ffffff;
+}
+
+.footer-brand-name {
+  font-size: 1.05rem;
+  letter-spacing: 0.16em;
+  color: #ffffff;
+  font-weight: normal;
+  margin-left: auto;
+}
+
+@media (max-width: 768px) {
+  .sakura-footer {
+    padding: 40px 18px 28px;
+    margin-top: 48px;
+  }
+
+  .footer-main-list {
+    margin-bottom: 32px;
+  }
+
+  .footer-main-list a {
+    padding: 14px 2px;
+    font-size: 0.92rem;
+  }
+
+  .footer-sub-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .footer-sub-left {
+    gap: 12px 18px;
+    font-size: 0.8rem;
+  }
+
+  .footer-brand-name {
+    margin-left: 0;
+    font-size: 0.98rem;
+  }
+}
+
+/* =========================
+   Left Hamburger Button & Drawer Menu
+========================= */
+.hamburger-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: bold;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.hamburger-btn:hover {
+  border-color: rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.hamburger-icon {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 18px;
+  height: 14px;
+}
+
+.hamburger-icon span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: white;
+  border-radius: 1px;
+}
+
+.nav-menu {
+  position: fixed;
+  top: 0;
+  left: -300px;
+  width: 300px;
+  height: 100vh;
+  background: #f4f1ea;
+  color: #333;
+  transition: left 0.3s ease;
+  z-index: 1000;
+  box-shadow: 4px 0 15px rgba(0, 0, 0, 0.3);
+  overflow-y: auto;
+}
+
+.nav-menu.active {
+  left: 0;
+}
+
+.nav-menu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #4d372b;
+  color: white;
+  padding: 16px 20px;
+  font-size: 1.05rem;
+  font-weight: bold;
+}
+
+.close-btn {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+.close-btn:hover {
+  opacity: 0.7;
+}
+
+.nav-menu ul {
+  list-style: none;
+  padding: 15px 0 40px;
+  margin: 0;
+}
+
+.nav-menu li {
+  margin: 0;
+}
+
+.nav-menu .menu-category {
+  font-size: 0.85rem;
+  color: #6b4f3f;
+  font-weight: bold;
+  padding: 18px 25px 8px;
+  border-top: 1px solid #dcd5c9;
+  margin-top: 10px;
+}
+
+.nav-menu a {
+  display: block;
+  color: #333;
+  text-decoration: none;
+  font-size: 1rem;
+  padding: 12px 25px;
+  transition: background-color 0.2s, padding-left 0.2s;
+}
+
+.nav-menu a:hover {
+  background: #e8e2d5;
+  padding-left: 30px;
+}
+
+.nav-menu .special-unlocked a {
+  color: #7a2e2e;
+  font-weight: bold;
+}
+
+.nav-menu .menu-reserve-btn {
+  margin: 20px 25px 0;
+  background: #6b4f3f;
+  color: white;
+  text-align: center;
+  padding: 12px;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+.nav-menu .menu-reserve-btn:hover {
+  background: #8a6a55;
+  padding-left: 12px;
+}
+
+.menu-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease;
+  z-index: 999;
+}
+
+.menu-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* =========================
+   謎解きワード＆全画面解放演出
+========================= */
+.clue-word {
+  cursor: pointer;
+  border-bottom: 1px dotted rgba(107, 79, 63, 0.35);
+  transition: color 0.35s, border-color 0.35s, text-shadow 0.35s;
+  padding: 0 2px;
+}
+
+.clue-word:hover {
+  color: #6b4f3f;
+  border-bottom-color: #6b4f3f;
+}
+
+.clue-word.collected {
+  color: #6b4f3f;
+  border-bottom-color: rgba(107, 79, 63, 0.7);
+}
+
+.clue-word.pulse {
+  text-shadow: 0 0 10px rgba(180, 130, 85, 0.75);
+}
+
+.kioku-sequence-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(14, 10, 8, 0.94);
+  color: #f4ece1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  z-index: 3000;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.kioku-sequence-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.kioku-sequence-box {
+  max-width: 640px;
+}
+
+.kioku-sequence-box .seq-line {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 1s ease, transform 1s ease;
+  letter-spacing: 0.14em;
+  line-height: 2.2;
+}
+
+.kioku-sequence-overlay.active .seq-1 {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.4s;
+  font-size: 1.25rem;
+}
+
+.kioku-sequence-overlay.active .seq-2 {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 1.6s;
+  font-size: 1.25rem;
+}
+
+.kioku-sequence-overlay.active .seq-3 {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 2.9s;
+  font-size: 1.35rem;
+  color: #e6c697;
+  margin-top: 24px;
+  font-weight: bold;
+}
+
+.seq-close-btn {
+  margin-top: 38px;
+  padding: 12px 34px;
+  background: transparent;
+  color: #f4ece1;
+  border: 1px solid #c9a66b;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 1.05rem;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.8s ease 3.8s, background-color 0.3s;
+}
+
+.kioku-sequence-overlay.active .seq-close-btn {
+  opacity: 1;
+}
+
+.seq-close-btn:hover {
+  background: rgba(201, 166, 107, 0.2);
+}
+
+/* =========================
+   「記憶の間」専用ダークテーマ
+========================= */
+body.kioku-theme {
+  background: #0e0b0a;
+  color: #e6dfd5;
+}
+
+body.kioku-theme .kioku-hero::after {
+  background: rgba(5, 3, 2, 0.65);
+}
+
+body.kioku-theme .room-intro h2 {
+  color: #ebd8b7;
+  border-bottom-color: #8c6a46;
+}
+
+body.kioku-theme .room-intro p {
+  color: #d5ccc0;
+}
+
+body.kioku-theme .spec-box {
+  background: #181311;
+  border-color: #362922;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+}
+
+body.kioku-theme .spec-box h2 {
+  color: #ebd8b7;
+  border-bottom-color: #8c6a46;
+}
+
+body.kioku-theme .spec-table tr {
+  border-bottom-color: #29201b;
+}
+
+body.kioku-theme .spec-table th {
+  color: #c9a66b;
+}
+
+body.kioku-theme .spec-table td {
+  color: #e6dfd5;
+}
+
+body.kioku-theme .btn.kioku-reserve-btn {
+  background: #5e2c26;
+  color: #f7efe4;
+  border: 1px solid #a87b56;
+}
+
+body.kioku-theme .btn.kioku-reserve-btn:hover {
+  background: #783830;
+}
+
+body.kioku-theme .btn-secondary {
+  background: #241d1a;
+  color: #d5ccc0;
+  border: 1px solid #3d312b;
+}
+
+body.kioku-theme .btn-secondary:hover {
+  background: #302622;
+}
+
+body.kioku-theme footer {
+  background: #070504;
+  border-top: 1px solid #221a16;
+}
+
+/* =========================
+   Access Section（案C：物語・違和感演出）
+========================= */
+.access {
+  text-align: center;
+  max-width: 820px;
+  padding: 75px 24px 40px;
+}
+
+.access h2 {
+  display: inline-block;
+  padding: 0 24px 12px;
+  margin-bottom: 32px;
+  font-size: 1.8rem;
+  font-weight: normal;
+  letter-spacing: 0.12em;
+}
+
+.access-card {
+  background: #ffffff;
+  border: 1px solid #dfd7c8;
+  border-radius: 12px;
+  padding: 34px 36px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+}
+
+.access-card p {
+  margin: 0 0 14px;
+  font-size: 1.25rem;
+  line-height: 1.95;
+  color: #333;
+}
+
+.access-time {
+  color: #6b4f3f;
+  font-weight: bold;
+  letter-spacing: 0.04em;
+}
+
+.access-note {
+  margin-top: 20px !important;
+  font-size: 1.08rem !important;
+  color: #666 !important;
+  cursor: pointer;
+  transition: color 0.35s ease;
+}
+
+.access-whisper {
+  border-bottom: 1px dotted rgba(107, 79, 63, 0.45);
+  padding-bottom: 1px;
+  transition: color 0.35s ease, border-color 0.35s ease;
+}
+
+.access-note:hover .access-whisper,
+.access-note.revealed .access-whisper {
+  color: #6b4f3f;
+  border-bottom-color: #6b4f3f;
+}
+
+.access-echo {
+  margin-top: 12px !important;
+  font-size: 1.05rem !important;
+  color: #6b4f3f !important;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  min-height: 1.5em;
+}
+
+.access-echo.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+  .access h2 {
+    font-size: 1.55rem;
+  }
+  .access-card {
+    padding: 24px 20px;
+  }
+  .access-card p {
+    font-size: 1.15rem;
+    line-height: 1.9;
+  }
+  .access-note {
+    font-size: 1.02rem !important;
+  }
+}
+
+/* =========================
+   Hidden Gate（記憶の間への隠しボタン）
+========================= */
+.hidden-gate-area {
+  text-align: center;
+  padding: 10px 16px 28px;
+}
+
+.hidden-gate-btn {
+  display: inline-block;
+  padding: 6px 16px;
+  font-size: 0.85rem;
+  letter-spacing: 0.18em;
+  color: rgba(244, 241, 234, 0.02);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: color 0.45s ease, border-color 0.45s ease, background-color 0.45s ease;
+}
+
+.hidden-gate-btn:hover,
+.hidden-gate-btn:focus {
+  color: rgba(107, 79, 63, 0.75);
+  border-color: rgba(107, 79, 63, 0.35);
+  background: rgba(107, 79, 63, 0.05);
+  outline: none;
+}
+
+/* =========================
+   解放演出の右下ボタン
+========================= */
+.kioku-sequence-overlay .seq-close-btn {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  z-index: 10000;
+  padding: 10px 22px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  letter-spacing: 0.14em;
+  color: #f4f1ea;
+  background: rgba(35, 25, 20, 0.85);
+  border: 1px solid rgba(244, 241, 234, 0.35);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.kioku-sequence-overlay .seq-close-btn:hover {
+  background: rgba(107, 79, 63, 0.95);
+  border-color: rgba(244, 241, 234, 0.7);
+  transform: translateY(-2px);
+}
+
+/* =========================
+   Mobile Responsive（スマホ向け全体最適化）
+========================= */
+@media (max-width: 768px) {
+  body {
+    font-size: 15px;
+    line-height: 1.75;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* ヘッダー：縦並びでも横幅に収まりやすく調整 */
+  .site-header {
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 14px;
+    gap: 10px;
+  }
+
+  .header-left {
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .logo a {
+    font-size: 0.98rem;
+  }
+
+  .nav {
+    gap: 16px;
+    font-size: 0.88rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  /* ヒーローセクション */
+  .hero {
+    min-height: 58vh;
+    height: auto;
+    padding: 48px 0;
+  }
+
+  .hero-overlay h1 {
+    font-size: 1.65rem;
+    letter-spacing: 0.08em;
+    padding: 0 12px;
+  }
+
+  .hero-overlay p {
+    font-size: 0.92rem;
+    padding: 0 16px;
+  }
+
+  /* セクション余白・見出し・紹介文 */
+  .section {
+    padding: 44px 16px;
+  }
+
+  .section h2 {
+    font-size: 1.35rem;
+    margin-bottom: 22px;
+  }
+
+  .about {
+    padding: 52px 18px;
+  }
+
+  .about .lead {
+    font-size: 1.12rem;
+    line-height: 1.9;
+    margin-bottom: 22px;
+  }
+
+  .about p {
+    font-size: 1rem;
+    line-height: 1.95;
+    margin-bottom: 20px;
+  }
+
+  /* 客室カード：1列でゆとりを持たせる */
+  .rooms {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .card img {
+    aspect-ratio: 16 / 9;
+  }
+
+  .card-content .btn,
+  .btn {
+    display: inline-block;
+    padding: 10px 18px;
+    font-size: 0.92rem;
+  }
+
+  /* アクセスカード */
+  .access-card {
+    padding: 20px 16px;
+  }
+
+  .access-time {
+    font-size: 0.95rem;
+  }
+
+  /* 隠しボタン：スマホでもタップしやすい余白を確保 */
+  .hidden-gate-area {
+    padding: 14px 16px 28px;
+  }
+
+  .hidden-gate-btn {
+    padding: 10px 18px;
+    font-size: 0.9rem;
+  }
+
+  /* 予約フォーム：入力しやすくボタンを押しやすく */
+  form,
+  .reservation-form,
+  .form-container {
+    width: 100%;
+    padding: 20px 16px;
+    box-sizing: border-box;
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    min-height: 44px;
+    font-size: 16px; /* iOSでフォーカス時に自動ズームされるのを防ぐ */
+    box-sizing: border-box;
+  }
+
+  button[type="submit"],
+  .submit-btn {
+    width: 100%;
+    min-height: 46px;
+    font-size: 1rem;
+  }
+
+  /* 解放演出の文面と右下ボタン */
+  .kioku-sequence-box {
+    width: 90%;
+    padding: 20px 16px;
+    font-size: 0.95rem;
+  }
+
+  .kioku-sequence-overlay .seq-close-btn {
+    right: 16px;
+    bottom: 16px;
+    padding: 10px 18px;
+    font-size: 0.88rem;
+  }
+
+  /* フッター */
+  footer {
+    padding: 18px 12px;
+    font-size: 0.82rem;
+  }
+}
