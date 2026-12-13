@@ -464,3 +464,157 @@ footer {
   opacity: 1;
   visibility: visible;
 }
+/* =========================
+   Room Detail Page (高級旅館風アップグレード)
+========================= */
+.room-hero {
+  position: relative;
+  height: 55vh;
+  min-height: 360px;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.room-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.room-hero-content {
+  position: relative;
+  z-index: 2;
+  color: #fff;
+  padding: 0 20px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+}
+
+.room-hero-content .room-sub {
+  font-size: 0.95rem;
+  letter-spacing: 0.2em;
+  opacity: 0.9;
+  margin-bottom: 8px;
+}
+
+.room-hero-content h1 {
+  margin: 0 0 12px;
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  font-weight: normal;
+  letter-spacing: 0.15em;
+}
+
+.room-hero-content p {
+  margin: 0;
+  font-size: clamp(0.95rem, 2vw, 1.2rem);
+  letter-spacing: 0.08em;
+}
+
+.room-wrapper {
+  max-width: 860px;
+  margin: 60px auto;
+  padding: 0 20px;
+}
+
+.room-intro {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.room-intro h2 {
+  display: inline-block;
+  border-bottom: 2px solid #6b4f3f;
+  padding: 0 20px 10px;
+  margin-bottom: 24px;
+  font-weight: normal;
+  letter-spacing: 0.1em;
+}
+
+.room-intro p {
+  font-size: 1.05rem;
+  line-height: 2.1;
+  color: #444;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+/* 客室スペック表（和風カード枠） */
+.spec-box {
+  background: #ffffff;
+  border: 1px solid #dfd7c8;
+  border-radius: 10px;
+  padding: 35px 40px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+  margin-bottom: 45px;
+}
+
+.spec-box h2 {
+  margin-top: 0;
+  font-size: 1.3rem;
+  font-weight: normal;
+  letter-spacing: 0.08em;
+}
+
+.spec-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.spec-table tr {
+  border-bottom: 1px solid #ece6da;
+}
+
+.spec-table tr:last-child {
+  border-bottom: none;
+}
+
+.spec-table th {
+  width: 28%;
+  text-align: left;
+  padding: 16px 12px;
+  color: #6b4f3f;
+  font-weight: bold;
+  vertical-align: top;
+}
+
+.spec-table td {
+  padding: 16px 12px;
+  color: #333;
+}
+
+.room-cta {
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.room-cta .btn {
+  margin-top: 0;
+  min-width: 200px;
+}
+
+@media (max-width: 600px) {
+  .spec-box {
+    padding: 25px 20px;
+  }
+  .spec-table th,
+  .spec-table td {
+    display: block;
+    width: 100%;
+    padding: 8px 0;
+  }
+  .spec-table th {
+    padding-top: 14px;
+    padding-bottom: 2px;
+  }
+  .spec-table td {
+    padding-bottom: 14px;
+  }
+}
