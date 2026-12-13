@@ -121,6 +121,7 @@ footer{
     padding:60px 15px;
   }
 }
+
 /* =========================
    Navigation
 ========================= */
@@ -128,7 +129,7 @@ footer{
   display:flex;
   justify-content:space-between;
   align-items:center;
-  padding:20px 40px;
+  padding:20px 75px 20px 40px;
   background:#6b4f3f;
   color:white;
 }
@@ -154,12 +155,13 @@ footer{
   .site-header{
     flex-direction:column;
     gap:15px;
+    padding:20px 55px 20px 20px;
   }
 }
+
 /* =========================
    Card Scroll Fade-in
 ========================= */
-
 .card{
   opacity:0;
   transform:translateY(40px);
@@ -170,10 +172,10 @@ footer{
   opacity:1;
   transform:translateY(0);
 }
+
 /* =========================
    About
 ========================= */
-
 .about{
   text-align:center;
   max-width:800px;
@@ -184,3 +186,75 @@ footer{
   margin-bottom:30px;
   color:#6b4f3f;
 }
+
+/* =========================
+   Hamburger Menu
+========================= */
+.hamburger{
+  position:fixed;
+  top:20px;
+  right:25px;
+  width:32px;
+  height:24px;
+  cursor:pointer;
+  z-index:1001;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+
+.hamburger span{
+  display:block;
+  width:100%;
+  height:3px;
+  background:#ffffff;
+  border-radius:2px;
+  transition:all 0.3s ease;
+  box-shadow:0 1px 3px rgba(0,0,0,0.4);
+}
+
+.hamburger.active span:nth-child(1){
+  transform:translateY(10.5px) rotate(45deg);
+}
+
+.hamburger.active span:nth-child(2){
+  opacity:0;
+}
+
+.hamburger.active span:nth-child(3){
+  transform:translateY(-10.5px) rotate(-45deg);
+}
+
+.nav-menu{
+  position:fixed;
+  top:0;
+  right:-280px;
+  width:280px;
+  height:100vh;
+  background:#4d372b;
+  color:#f4f1ea;
+  padding-top:75px;
+  transition:right 0.3s ease;
+  z-index:1000;
+  box-shadow:-4px 0 15px rgba(0,0,0,0.3);
+  overflow-y:auto;
+}
+
+.nav-menu.active{
+  right:0;
+}
+
+.nav-menu ul{
+  list-style:none;
+  padding:0 25px 40px;
+  margin:0;
+}
+
+.nav-menu li{
+  margin-bottom:12px;
+}
+
+.nav-menu .menu-category{
+  font-size:0.85rem;
+  color:#d6c7b8;
+  margin-top:
