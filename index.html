@@ -3,69 +3,26 @@
 
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>客室一覧 | 静寂の宿 さくら庵</title>
-  <link rel="stylesheet" href="css/style.css?v=2">
+  <link rel="stylesheet" href="css/style.css?v=3">
 </head>
 
 <body>
 
-  <!-- 共通ナビ -->
-  <header class="site-header">
-    <div class="header-left">
-      <!-- 左上の「≡ メニュー」ボタン -->
-      <button type="button" class="hamburger-btn" id="hamburger">
-        <span class="hamburger-icon">
-          <span></span>
-          <span></span>
-          <span></span>
-        </span>
-        <span class="menu-text">メニュー</span>
-      </button>
+  <!-- 共通ヘッダー＆左スライドメニュー（js/common.jsで描画） -->
+  <div id="commonHeader"></div>
+  <div id="commonDrawer"></div>
 
-      <div class="logo">
-        <a href="index.html">静寂の宿 さくら庵</a>
-      </div>
+  <!-- ヒーロー画像（中央にタイトル重ね） -->
+  <section class="hero" style="background-image:url('images/hero.jpg');">
+    <div class="hero-overlay">
+      <h1>静寂の宿 さくら庵</h1>
+      <p>時を忘れる、やすらぎのひととき</p>
     </div>
-
-    <nav>
-      <ul class="nav">
-        <li><a href="index.html#rooms">客室</a></li>
-        <li><a href="reservation.html">予約</a></li>
-        <li><a href="index.html#access">アクセス</a></li>
-      </ul>
-    </nav>
-  </header>
-
-  <!-- 左から出るスライドメニュー本体 -->
-  <nav class="nav-menu" id="navMenu">
-    <div class="nav-menu-header">
-      <span>静寂の宿 さくら庵</span>
-      <button type="button" class="close-btn" id="closeBtn">×</button>
-    </div>
-    <ul>
-      <li><a href="index.html">トップページ</a></li>
-      <li><a href="index.html#rooms">客室一覧</a></li>
-      <li class="menu-category">― 各部屋のご案内 ―</li>
-      <li><a href="rooms/spring.html">春の間</a></li>
-      <li><a href="rooms/moon.html">月影の間</a></li>
-      <li><a href="rooms/midori.html">翠の間</a></li>
-      <li><a href="rooms/yoiyami.html">宵闇の間</a></li>
-      <li><a href="rooms/kioku.html">記憶の間</a></li>
-      <li><a href="rooms/sakura.html">桜灯の間</a></li>
-      <li><a href="reservation.html" class="menu-reserve-btn">ご宿泊予約</a></li>
-    </ul>
-  </nav>
-  <div class="menu-overlay" id="menuOverlay"></div>
-
-  <!-- ページヘッダー -->
-  <section class="page-header">
-    <h1>静寂の宿 さくら庵</h1>
-    <p>時を忘れる、やすらぎのひととき</p>
   </section>
-  
-  <!-- ヒーロー画像 -->
-  <div class="hero" style="background-image:url('images/hero.jpg');"></div>
-  
+
+  <!-- さくら庵について -->
   <section class="section about">
     <h2>さくら庵について</h2>
     <p class="lead">
@@ -86,7 +43,7 @@
       日常の喧騒をそっと忘れさせてくれます。
     </p>
   </section>
-  
+
   <!-- 客室一覧 -->
   <section class="section" id="rooms">
     <h2>客室一覧</h2>
@@ -130,15 +87,6 @@
       </div>
 
       <div class="card">
-        <img src="images/kioku.jpg" alt="記憶の間">
-        <div class="card-content">
-          <h3>記憶の間</h3>
-          <p>露天風呂付き特別室</p>
-          <a href="rooms/kioku.html" class="btn">詳細を見る</a>
-        </div>
-      </div>
-
-      <div class="card">
         <img src="images/sakura.jpg" alt="桜灯の間">
         <div class="card-content">
           <h3>桜灯の間</h3>
@@ -147,52 +95,50 @@
         </div>
       </div>
 
+      <!-- 解放前は少し控えめ、またはギミック用カード -->
+      <div class="card" id="kiokuCard" style="display:none;">
+        <img src="images/kioku.jpg" alt="記憶の間">
+        <div class="card-content">
+          <h3>記憶の間</h3>
+          <p>露天風呂付き特別室</p>
+          <a href="rooms/kioku.html" class="btn">詳細を見る</a>
+        </div>
+      </div>
+
     </div>
+  </section>
+
+  <!-- アクセス -->
+  <section class="section access" id="access">
+    <h2>アクセス</h2>
+    <p>
+      山あいの静かな里（最寄り駅より送迎車にて約25分）<br>
+      チェックイン 15:00 ／ チェックアウト 10:00
+    </p>
   </section>
 
   <footer>
     © 2026 静寂の宿 さくら庵
   </footer>
 
-  <!-- スクロールアニメーション & 左スライドメニュー開閉 -->
+  <script src="js/common.js?v=3"></script>
   <script>
     const cards = document.querySelectorAll(".card");
-
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
-        if(entry.isIntersecting){
+        if (entry.isIntersecting) {
           entry.target.classList.add("show");
         }
       });
-    },{ threshold: 0.2 });
+    }, { threshold: 0.2 });
 
-    cards.forEach(card => {
-      observer.observe(card);
-    });
+    cards.forEach(card => observer.observe(card));
 
-    // メニューの開閉処理
-    const hamburger = document.getElementById("hamburger");
-    const closeBtn = document.getElementById("closeBtn");
-    const navMenu = document.getElementById("navMenu");
-    const menuOverlay = document.getElementById("menuOverlay");
-
-    function openMenu() {
-      navMenu.classList.add("active");
-      menuOverlay.classList.add("active");
+    // 「記憶の間」が解放されていれば一覧にも表示
+    if (window.SAKURA_CONFIG && window.SAKURA_CONFIG.isSpecialRoomUnlocked()) {
+      const kiokuCard = document.getElementById("kiokuCard");
+      if (kiokuCard) kiokuCard.style.display = "";
     }
-
-    function closeMenu() {
-      navMenu.classList.remove("active");
-      menuOverlay.classList.remove("active");
-    }
-
-    hamburger.addEventListener("click", openMenu);
-    closeBtn.addEventListener("click", closeMenu);
-    menuOverlay.addEventListener("click", closeMenu);
-
-    document.querySelectorAll(".nav-menu a").forEach(link => {
-      link.addEventListener("click", closeMenu);
-    });
   </script>
 
 </body>
