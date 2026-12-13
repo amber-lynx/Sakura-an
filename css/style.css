@@ -914,3 +914,144 @@ body.kioku-theme footer {
   border-color: rgba(244, 241, 234, 0.7);
   transform: translateY(-2px);
 }
+/* =========================
+   Mobile Responsive（スマホ向け全体最適化）
+========================= */
+@media (max-width: 768px) {
+  body {
+    font-size: 15px;
+    line-height: 1.75;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* ヘッダー：横幅に収まりやすく調整 */
+  .site-header {
+    padding: 12px 14px;
+    gap: 8px;
+  }
+
+  .header-left {
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .logo a {
+    font-size: 0.98rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .nav {
+    gap: 10px;
+    font-size: 0.82rem;
+    flex-shrink: 0;
+  }
+
+  /* ヒーローセクション */
+  .hero {
+    min-height: 62vh;
+  }
+
+  .hero-overlay h1 {
+    font-size: 1.65rem;
+    letter-spacing: 0.08em;
+    padding: 0 12px;
+  }
+
+  .hero-overlay p {
+    font-size: 0.92rem;
+    padding: 0 16px;
+  }
+
+  /* セクション余白・見出し */
+  .section {
+    padding: 44px 16px;
+  }
+
+  .section h2 {
+    font-size: 1.35rem;
+    margin-bottom: 22px;
+  }
+
+  /* 客室カード：1列でゆとりを持たせる */
+  .rooms {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .card img {
+    height: 190px;
+  }
+
+  .card-content .btn,
+  .btn {
+    display: inline-block;
+    padding: 10px 18px;
+    font-size: 0.92rem;
+  }
+
+  /* アクセスカード */
+  .access-card {
+    padding: 20px 16px;
+  }
+
+  .access-time {
+    font-size: 0.95rem;
+  }
+
+  /* 隠しボタン：スマホでもタップしやすい余白を確保 */
+  .hidden-gate-area {
+    padding: 14px 16px 28px;
+  }
+
+  .hidden-gate-btn {
+    padding: 10px 18px;
+    font-size: 0.9rem;
+  }
+
+  /* 予約フォーム：入力しやすくボタンを押しやすく */
+  form,
+  .reservation-form,
+  .form-container {
+    width: 100%;
+    padding: 20px 16px;
+    box-sizing: border-box;
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    min-height: 44px;
+    font-size: 16px; /* iOSでフォーカス時に自動ズームされるのを防ぐ */
+    box-sizing: border-box;
+  }
+
+  button[type="submit"],
+  .submit-btn {
+    width: 100%;
+    min-height: 46px;
+    font-size: 1rem;
+  }
+
+  /* 解放演出の文面と右下ボタン */
+  .kioku-sequence-box {
+    width: 90%;
+    padding: 20px 16px;
+    font-size: 0.95rem;
+  }
+
+  .kioku-sequence-overlay .seq-close-btn {
+    right: 16px;
+    bottom: 16px;
+    padding: 10px 18px;
+    font-size: 0.88rem;
+  }
+
+  /* フッター */
+  footer {
+    padding: 18px 12px;
+    font-size: 0.82rem;
+  }
+}
