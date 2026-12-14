@@ -267,7 +267,7 @@
       })
         .then(async (response) => {
           if (response.ok) {
-            window.location.href = "contact_complete.html";
+            window.location.href = "complete.html";
           } else {
             const errText = await response.text();
             console.error("Formspreeエラー:", response.status, errText);
