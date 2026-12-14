@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>お問い合わせ | 静寂の宿 さくら庵</title>
+  <link rel="stylesheet" href="css/style.css?v=4">
+  <style>
+    .container {
+      max-width: 720px;
+      margin: 52px auto;
+      background: #ffffff;
+      border: 1px solid #dfd7c8;
+      padding: 44px 48px;
+      border-radius: 12px;
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.06);
+    }
+
+    .container h2 {
+      margin-top: 0;
+      margin-bottom: 14px;
+      font-size: 1.75rem;
+      font-weight: normal;
+      letter-spacing: 0.12em;
+    }
+
+    .contact-lead {
+      margin: 0 0 28px;
+      font-size: 0.98rem;
+      line-height: 1.85;
+      color: #555;
+      background: #faf8f4;
+      border: 1px solid #ece6da;
+      border-radius: 8px;
+      padding: 14px 18px;
+    }
+
+    .contact-lead a {
+      color: #6b4f3f;
+      font-weight: bold;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .container label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 22px;
+      font-weight: bold;
+      color: #333;
+      font-size: 1.02rem;
+    }
+
+    .badge-req,
+    .badge-opt {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: normal;
+      padding: 1px 7px;
+      border-radius: 4px;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-req {
+      background: #6b4f3f;
+      color: #ffffff;
+    }
+
+    .badge-opt {
+      background: #e8e2d5;
+      color: #555;
+    }
+
+    .container input,
+    .container select,
+    .container textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 11px 14px;
+      margin-top: 7px;
+      border: 1px solid #cfc6b6;
+      border-radius: 6px;
+      background: #fff;
+      font-family: inherit;
+      font-size: 1rem;
+      color: #333;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .container input:focus,
+    .container select:focus,
+    .container textarea:focus {
+      outline: none;
+      border-color: #6b4f3f;
+      box-shadow: 0 0 0 3px rgba(107, 79, 63, 0.12);
+    }
+
+    .container textarea {
+      min-height: 150px;
+      resize: vertical;
+      line-height: 1.8;
+    }
+
+    .contact-note {
+      margin: 22px 0 0;
+      font-size: 0.9rem;
+      line-height: 1.8;
+      color: #666;
+    }
+
+    .container button[type="submit"] {
+      margin-top: 28px;
+      width: 100%;
+      padding: 14px;
+      font-size: 1.08rem;
+      letter-spacing: 0.1em;
+    }
+
+    .contact-back {
+      margin-top: 18px;
+      text-align: center;
+    }
+
+    .contact-back a {
+      font-size: 0.92rem;
+      color: #6b4f3f;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        margin: 24px 16px;
+        padding: 28px 20px;
+      }
+
+      .container h2 {
+        font-size: 1.48rem;
+      }
+
+      .container input,
+      .container select,
+      .container textarea {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 共通ヘッダー＆左スライドメニュー -->
+  <div id="commonHeader"></div>
+  <div id="commonDrawer"></div>
+
+  <div class="container">
+    <h2>お問い合わせ</h2>
+    <p class="contact-lead">
+      当館へのご質問・ご相談は下記フォームより承っております。<br>
+      ご宿泊のお申し込みは<a href="reservation.html">ご宿泊予約ページ</a>よりお願いいたします。
+    </p>
+
+    <form id="contactForm" action="https://formspree.io/f/xwvnlpbd" method="POST">
+      <input type="hidden" name="form_type" value="お問い合わせ">
+
+      <label for="name">お名前 <span class="badge-req">必須</span></label>
+      <input type="text" id="name" name="name" placeholder="例：桜井 静" required>
+
+      <label for="email">メールアドレス <span class="badge-req">必須</span></label>
+      <input type="email" id="email" name="email" placeholder="example@sakura-an.jp" required>
+
+      <label for="category">お問い合わせ種別 <span class="badge-req">必須</span></label>
+      <select id="category" name="category" required>
+        <option value="ご宿泊・空室について">ご宿泊・空室について</option>
+        <option value="送迎車・アクセスについて">送迎車・アクセスについて</option>
+        <option value="お食事・アレルギーについて">お食事・アレルギーについて</option>
+        <option value="その他のお問い合わせ">その他のお問い合わせ</option>
+      </select>
+
+      <label for="message">お問い合わせ内容 <span class="badge-req">必須</span></label>
+      <textarea id="message" name="message" placeholder="ご質問やご相談内容をご記入ください。" required></textarea>
+
+      <p class="contact-note">
+        ※ 送信いただいた個人情報は、<a href="privacy.html" style="color:#6b4f3f;">プライバシーポリシー</a>に基づき適切に管理いたします。
+      </p>
+
+      <button type="submit" class="btn">送信する</button>
+    </form>
+
+    <div class="contact-back">
+      <a href="index.html">トップページへ戻る</a>
+    </div>
+  </div>
+
+  <footer class="sakura-footer">
+    <div class="sakura-footer-inner">
+      <ul class="footer-main-list">
+        <li>
+          <a href="index.html">
+            <span>トップ</span>
+            <span class="footer-arrow">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="index.html#rooms">
+            <span>客室</span>
+            <span class="footer-arrow">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="index.html#access">
+            <span>アクセス</span>
+            <span class="footer-arrow">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="news.html">
+            <span>お知らせ</span>
+            <span class="footer-arrow">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="faq.html">
+            <span>よくあるご質問</span>
+            <span class="footer-arrow">→</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="footer-
