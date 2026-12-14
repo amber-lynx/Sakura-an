@@ -134,7 +134,10 @@
               <span class="menu-text">メニュー</span>
             </button>
             <div class="logo">
-              <a href="${rootPrefix}index.html">静寂の宿 さくら庵</a>
+              <a href="${rootPrefix}index.html"><img src="${rootPrefix}images/Hplogo.jpg"
+              alt=""
+              style="width: 30px; height: 30px; border-radius: 50%; object-fit: cover;
+              vertical-align: middle; margin-right: 8px;">静寂の宿 さくら庵</a>
             </div>
           </div>
           <nav>
